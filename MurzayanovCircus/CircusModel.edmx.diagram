@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="530c301f278a439ca9e0ca88772fa3f8" Name="Diagram1">
+        <EntityTypeShape EntityType="CircusModel.Activities" Width="1.5" PointX="5.25" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Animals" Width="1.5" PointX="3" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.AnimalsType" Width="1.5" PointX="0.75" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Equipment" Width="1.5" PointX="3" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.EquipmentType" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Events" Width="1.5" PointX="3" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.EventType" Width="1.5" PointX="0.75" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Rates" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Roles" Width="1.5" PointX="0.75" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Staff" Width="1.5" PointX="3" PointY="14.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Tickets" Width="1.5" PointX="8.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Travels" Width="1.5" PointX="0.75" PointY="1.625" IsExpanded="true" />
+        <AssociationConnector Association="CircusModel.FK__Activitie__Actor__3D5E1FD2" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Activitie__Anima__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Activitie__Equip__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Activitie__Event__3C69FB99" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Animals__AnimalT__267ABA7A" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Equipment__Equip__2E1BDC42" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Events__EventTyp__164452B1" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Events__PlaceID__173876EA" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Tickets__EventID__35BCFE0A" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Tickets__RateID__36B12243" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Staff__RoleID__1ED998B2" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,85 @@
+﻿<Page x:Class="MurzayanovCircus.AnimalsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:MurzayanovCircus"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AnimalsPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <StackPanel Orientation="Vertical" Margin="5">
+                <TextBlock Text="Поиск по кличке" Style="{StaticResource FuncHeader}"/>
+                <TextBox Name="SearchTextBox" Width="150" Height="25" TextChanged="SearchTextBox_TextChanged"/>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Margin="5">
+                <TextBlock Text="Сортировка по кличке" Style="{StaticResource FuncHeader}"/>
+                <ComboBox Name="SortComboBox" Width="160" SelectionChanged="SortComboBox_SelectionChanged">
+                    <TextBlock Text="Нет"/>
+                    <TextBlock Text="По возрастанию"/>
+                    <TextBlock Text="По убыванию"/>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Margin="5">
+                <TextBlock Text="Фильтрация по виду" Style="{StaticResource FuncHeader}"/>
+                <ComboBox Name="FilterSpeciesComboBox" DisplayMemberPath="Name" Width="150" SelectionChanged="FilterSpeciesComboBox_SelectionChanged"/>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Margin="5">
+                <TextBlock Text="Фильтрация по статусу" Style="{StaticResource FuncHeader}"/>
+                <ComboBox Name="FilterStatusComboBox" Width="160" SelectionChanged="FilterStatusComboBox_SelectionChanged">
+                    <TextBlock Text="Все"/>
+                    <TextBlock Text="Действующие"/>
+                    <TextBlock Text="Недействующие"/>
+                </ComboBox>
+            </StackPanel>
+        </StackPanel>
+        
+        <ListView Name="AnimalsListView" Grid.Row="1">
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Добавить животное" Click="AddAnimal_Click"/>
+                    <Separator/>
+                    <MenuItem Header="Удалить животное" Click="DeleteAnimal_Click"/>
+                    <MenuItem Header="Редактировать животное" Click="EditAnimal_Click"/>
+                </ContextMenu>
+            </ListView.ContextMenu>
+            
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Кличка:" Style="{StaticResource RowHeader}"/>
+                        <TextBlock Text="Вид:" Grid.Row="1" Style="{StaticResource RowHeader}"/>
+                        <TextBlock Text="Участий в событиях:" Grid.Row="2" Style="{StaticResource RowHeader}"/>
+                        <TextBlock Text="Действующий статус в цирке:" Grid.Row="3" Style="{StaticResource RowHeader}"/>
+
+                        <TextBlock Text="{Binding Name}" Grid.Column="1"/>
+                        <TextBlock Text="{Binding AnimalsType.Name}" Grid.Row="1" Grid.Column="1"/>
+                        <TextBlock Text="{Binding InActivitiesCount}" Grid.Row="2" Grid.Column="1"/>
+                        <TextBlock Text="{Binding StatusString}" Grid.Row="3" Grid.Column="1"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <TextBlock Name="RecordsCountTextBlock" FontSize="16" Grid.Row="2" HorizontalAlignment="Right" Padding="0 5 10 0"/>
+    </Grid>
+</Page>

@@ -1,0 +1,50 @@
+﻿<Window x:Class="MurzayanovCircus.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MurzayanovCircus"
+        mc:Ignorable="d"
+        Title="Shapito" Height="750" Width="1000">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="20"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Name="UserInfoStackPanel" Margin="5" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Пользователь:" HorizontalAlignment="Left" FontSize="20" Margin="0 0 10 0"/>
+                <TextBlock Name="UserFIOTextBlock" FontSize="20"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Роль:" FontSize="20" HorizontalAlignment="Left" Margin="0 0 10 0"/>
+                <TextBlock Name="UserRoleTextBlock" FontSize="20"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Button Name="UnloginButton" Width="150" Height="40" Margin="10" HorizontalAlignment="Right" VerticalAlignment="Center" Click="UnloginButton_Click" Visibility="Collapsed">
+            <TextBlock Text="Выйти" FontSize="20"/>
+        </Button>
+
+        <StackPanel Name="MenuPanel" Orientation="Horizontal" Grid.Row="1" Visibility="Collapsed">
+            <Button Name="EventsPageButton" Margin="0 0 10 0" Padding="15,5" Click="EventsPageButton_Click">
+                <TextBlock Text="События" FontSize="20"/>
+            </Button>
+            <Button Name="ActorsPageButton" Margin="0 0 10 0" Padding="15,5" Click="ActorsPageButton_Click">
+                <TextBlock Text="Артисты" FontSize="20"/>
+            </Button>
+            <Button Name="AnimalsPageButton" Margin="0 0 10 0" Padding="15,5" Click="AnimalsPageButton_Click">
+                <TextBlock Text="Животные" FontSize="20"/>
+            </Button>
+            <Button Name="EquipmentPageButton" Margin="0 0 10 0" Padding="15,5" Click="EquipmentPageButton_Click">
+                <TextBlock Text="Оборудование" FontSize="20"/>
+            </Button>
+        </StackPanel>
+        
+        <Frame Name="MainFrame" NavigationUIVisibility="Hidden" Grid.Row="2"/>
+    </Grid>
+</Window>
