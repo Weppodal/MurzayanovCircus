@@ -72,17 +72,16 @@ namespace MurzayanovCircus
                 groupedActivities = groupedActivities.Where(p => (p.Event.StartTime < now)).ToList();
 
             // Search
-            string searchText = SearchTextBox.Text.ToLower().Replace(" ", "");
+            string searchText = SearchTextBox.Text.ToLower().Trim();
 
-            //MessageBox.Show(groupedActivities.First().ActorsList.Select(a => a.Surname).ToList().ToString());
-
-            groupedActivities = groupedActivities.Where(p => 
-            p.ActorsList.Select(a => a.Surname.ToLower()).Contains(searchText) 
-            || p.ActorsList.Select(a => a.Name.ToLower()).Contains(searchText)
-            || p.ActorsList.Select(a => a.Patronymic.ToLower()).Contains(searchText)
-            || p.AnimalsList.Select(a => a.Name.ToLower()).Contains(searchText)
-            || p.EquipmentList.Select(e => e.Name.ToLower()).Contains(searchText)
-            || p.Adress.ToLower().Contains(searchText)).ToList();
+            groupedActivities = groupedActivities.Where(p =>
+            p.ActorsList.Any(a => a.Surname != null && a.Surname.ToLower().Contains(searchText))
+            || p.ActorsList.Any(a => a.Name != null && a.Name.ToLower().Contains(searchText))
+            || p.ActorsList.Any(a => a.Patronymic != null && a.Patronymic.ToLower().Contains(searchText))
+            || p.AnimalsList.Any(a => a.Name != null && a.Name.ToLower().Contains(searchText))
+            || p.EquipmentList.Any(e => e.Name != null && e.Name.ToLower().Contains(searchText))
+            || (p.Adress != null && p.Adress.ToLower().Contains(searchText))
+            ).ToList();
 
             // Sort
             switch (SortComboBox.SelectedIndex)
