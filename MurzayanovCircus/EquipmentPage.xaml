@@ -24,8 +24,8 @@
                 <TextBlock Text="Сортировка по названию" Style="{StaticResource FuncHeader}"/>
                 <ComboBox Name="SortComboBox" Width="200" SelectionChanged="FilterTypeComboBox_SelectionChanged">
                     <TextBlock Text="Нет"/>
-                    <TextBlock Text="По возрастанию"/>
-                    <TextBlock Text="По убыванию"/>
+                    <TextBlock Text="В алфавитном порядке"/>
+                    <TextBlock Text="В обратном алфавитном порядке"/>
                 </ComboBox>
             </StackPanel>
             <StackPanel Orientation="Vertical" Margin="5">
